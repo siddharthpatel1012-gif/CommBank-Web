@@ -80,6 +80,10 @@ export function GoalManager(props: Props) {
 
   const updateTargetAmountOnChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const nextTargetAmount = parseFloat(event.target.value)
+    if (Number.isNaN(nextTargetAmount)) {
+      setTargetAmount(null)
+      return
+    }
     setTargetAmount(nextTargetAmount)
     saveGoal(buildUpdatedGoal({ targetAmount: nextTargetAmount }))
   }
